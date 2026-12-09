@@ -12,8 +12,8 @@ export default function SleepTable({ rows, variable }) {
               <th>Polar</th>
               <th>Wrist</th>
               <th>Waist</th>
-              <th>Polar − Wrist</th>
-              <th>Polar − Waist</th>
+              {/* <th>Polar − Wrist</th>
+              <th>Polar − Waist</th> */}
             </tr>
           </thead>
           <tbody>
@@ -23,14 +23,14 @@ export default function SleepTable({ rows, variable }) {
                 <td>{value(row, "polar")}</td>
                 <td>{value(row, "wrist")}</td>
                 <td>{value(row, "waist")}</td>
-                <td>
+                {/* <td>
                   {(row[`polar_${variable}`] -
                     row[`wrist_${variable}`]).toFixed(1)}
                 </td>
                 <td>
                   {(row[`polar_${variable}`] -
                     row[`waist_${variable}`]).toFixed(1)}
-                </td>
+                </td> */}
               </tr>
             ))}
           </tbody>

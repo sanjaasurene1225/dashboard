@@ -24,11 +24,11 @@ export default function StatCards({ rows, variable, devices }) {
             >
               <span>{device.name}</span>
               <strong>{value.toFixed(1)} {variable.unit}</strong>
-              <small>
+              {/* <small>
                 {device.id === "polar"
                   ? "Reference average"
                   : `Difference: ${difference >= 0 ? "+" : ""}${difference.toFixed(1)}`}
-              </small>
+              </small> */}
             </div>
           );
         })}

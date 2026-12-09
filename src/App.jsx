@@ -10,9 +10,9 @@ import { loadDefaults } from "./utils/excel";
 const DATASETS = {
   sleep: {
     tab: "Sleep",
-    eyebrow: "SLEEP MONITORING",
-    title: "Night-by-night analysis",
-    subtitle: "Compare sleep measurements across three devices.",
+    eyebrow: "SLEEP ",
+    title: "Night by night analysis",
+    // subtitle: "Compare sleep measurements across three devices.",
     panelTitle: "Sleep measurements",
     pickTitle: "Select nights",
     pickHint: "Untick a night to exclude it from the analysis.",
@@ -25,9 +25,9 @@ const DATASETS = {
   },
   activity: {
     tab: "Physical activity",
-    eyebrow: "ACTIVITY MONITORING",
-    title: "Day-by-day analysis",
-    subtitle: "Compare physical activity measurements across three devices.",
+    eyebrow: "ACTIVITY ",
+    title: "Day by day analysis",
+    // subtitle: "Compare physical activity measurements across three devices.",
     panelTitle: "Activity measurements",
     pickTitle: "Select days",
     pickHint: "Untick a day to exclude it from the analysis.",
@@ -85,8 +85,8 @@ export default function App() {
     polar: r[`polar_${variable.key}`],
     wrist: r[`wrist_${variable.key}`],
     waist: r[`waist_${variable.key}`],
-    dWrist: r[`polar_${variable.key}`] - r[`wrist_${variable.key}`],
-    dWaist: r[`polar_${variable.key}`] - r[`waist_${variable.key}`]
+    // dWrist: r[`polar_${variable.key}`] - r[`wrist_${variable.key}`],
+    // dWaist: r[`polar_${variable.key}`] - r[`waist_${variable.key}`]
   }));
 
 
@@ -114,9 +114,9 @@ export default function App() {
         <div className="empty">Loading data...</div>
       ) : (
         <>
-          <section className="welcome">
-            <div>
-              <span className="eyebrow">{config.eyebrow}</span>
+          <section className="welcome" style={{ marginTop: '20px' }}>
+            <div >
+              <span className="eyebrow" >{config.eyebrow}</span>
               <h2>{config.title}</h2>
               <p>{config.subtitle}</p>
             </div>
@@ -146,19 +146,19 @@ export default function App() {
                   ))}
                 </select>
 
-                <button
+                {/* <button
                   className={view === "values" ? "active" : ""}
                   onClick={() => setView("values")}
                 >
                   Values
-                </button>
+                </button> */}
 
-                <button
+                {/* <button
                   className={view === "diff" ? "active" : ""}
                   onClick={() => setView("diff")}
                 >
                   Differences
-                </button>
+                </button> */}
               </div>
             </div>
 
@@ -175,7 +175,6 @@ export default function App() {
 
           <section className="panel">
             <h3>Detailed comparison</h3>
-            <p className="muted">Difference = Polar minus ActiGraph.</p>
             <SleepTable rows={rows} variable={variable.key} />
           </section>
         </>

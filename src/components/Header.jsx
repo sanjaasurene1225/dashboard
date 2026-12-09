@@ -9,7 +9,7 @@ export default function Header({ count }) {
           <Activity size={25} />
         </div>
         <div>
-          <h1>Polar vs ActiGraph comparison</h1>
+          <h1>Polar & ActiGraph comparison</h1>
         </div>
       </div>
     </header>
